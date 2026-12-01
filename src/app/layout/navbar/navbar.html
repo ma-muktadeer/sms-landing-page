@@ -1,113 +1,183 @@
 <nav class="bg-white border-b border-gray-100 sticky top-0 z-50 shadow-sm">
-  <div class="mx-auto px-4 flex items-center justify-between h-20">
+  <div class="mx-auto max-w-[1360px] px-4 sm:px-6 flex items-center justify-between gap-3 h-20">
 
-    <div class="flex-1 flex justify-start">
-      <a routerLink="#"> <img src="mantor-logo.png" alt="Mentorerp"
-          class="h-40 md:h-45 sm:h-45 lg:h-50 w-auto cursor-pointer">
-      </a>
-    </div>
+    <a routerLink="/" class="flex-shrink-0 flex items-center" aria-label="হোম">
+      <img
+        src="mantor-logo.webp"
+        alt="MentorERP"
+        width="700"
+        height="221"
+        fetchpriority="high"
+        class="h-10 sm:h-12 w-auto"
+      />
+    </a>
 
-    <div class="hidden xl:flex flex-[3] justify-center">
-      <ul class="flex items-center font-bold text-gray-800 text-[15px] gap-1">
+    <div class="hidden lg:flex flex-1 justify-center">
+      <ul class="flex items-center font-bold text-gray-800 text-[15px] gap-0.5">
         @for (item of navItems(); track item.label) {
+          @if (item.children) {
+            <li class="relative">
+              <button
+                type="button"
+                (click)="toggleDemo($event)"
+                [attr.aria-expanded]="isDemoOpen()"
+                aria-haspopup="true"
+                class="flex items-center gap-1.5 px-3 h-10 rounded-md transition-colors cursor-pointer font-bold hover:text-[#3368fa]"
+              >
+                <span>{{ item.label }}</span>
+                <svg
+                  class="w-4 h-4 transition-transform duration-300"
+                  [class.rotate-180]="isDemoOpen()"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
 
-        @if (item.children) {
-        <li class="relative">
-          <button (click)="toggleDemo($event)"
-            class="flex items-center gap-2 px-5 h-10 rounded-md transition-all cursor-pointer font-bold hover:text-[#3368fa]">
-            <span>{{ item.label }}</span>
-            <svg class="w-4 h-4 transition-transform duration-300" [class.rotate-180]="isDemoOpen()" fill="none"
-              stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M19 9l-7 7-7-7"></path>
-            </svg>
-          </button>
-
-          @if (isDemoOpen()) {
-          <div
-            class="absolute top-[55px] left-0 w-64 bg-white shadow-2xl py-2 z-[100] border-t-2 border-[#3368fa] rounded-b-md">
-            @for (child of item.children; track child.label) {
-            <a [routerLink]="child.link" (click)="onChildClick(item.label)"
-              class="block px-8 py-3.5 text-gray-700 hover:bg-gray-50 hover:text-[#3368fa] font-bold border-b border-gray-50 last:border-0">
-              {{ child.label }}
-            </a>
-            }
-          </div>
+              @if (isDemoOpen()) {
+                <div
+                  class="absolute top-[46px] left-0 w-60 bg-white shadow-2xl py-2 z-[100] border-t-2 border-[#3368fa] rounded-b-md"
+                >
+                  @for (child of item.children; track child.label) {
+                    <a
+                      [routerLink]="child.link"
+                      (click)="onChildClick()"
+                      class="block px-6 py-3.5 text-gray-700 hover:bg-gray-50 hover:text-[#3368fa] font-bold border-b border-gray-50 last:border-0"
+                    >
+                      {{ child.label }}
+                    </a>
+                  }
+                </div>
+              }
+            </li>
+          } @else {
+            <li>
+              <a
+                [routerLink]="item.link"
+                (click)="setActive()"
+                [attr.aria-current]="item.active ? 'page' : null"
+                [class]="item.active ? 'bg-five text-white shadow-md' : 'hover:text-[#3368fa]'"
+                class="flex items-center rounded-md px-3 h-10 transition-colors font-bold whitespace-nowrap"
+              >
+                {{ item.label }}
+              </a>
+            </li>
           }
-        </li>
-        }
-        @else {
-        <li>
-          <a [routerLink]="item.link" (click)="setActive(item)"
-            [class]="item.active ? 'bg-five text-white shadow-md' : 'px-4 hover:text-[#3368fa]'"
-            class="flex items-center rounded-md px-5 h-10 transition-all font-bold whitespace-nowrap cursor-pointer">
-            {{ item.label }}
-          </a>
-        </li>
-        }
         }
       </ul>
     </div>
 
-    <div class="flex-1 flex justify-end items-center gap-4">
-      <a routerLink="/mentorerp" target="_blank"
-        class="hidden lg:block bg-five text-white px-8 py-2.5 rounded-md font-bold text-[15px] hover:shadow-xl hover:-translate-y-0.5 transition-all active:scale-95 shadow-lg">
+    <div class="flex-shrink-0 flex items-center gap-2">
+      <!-- মোবাইল/ট্যাবে কম্প্যাক্ট লগইন বাটন — সব স্ক্রিনেই কাজ করে -->
+      <a
+        [href]="loginUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="লগইন করুন"
+        class="lg:hidden inline-flex items-center justify-center gap-1.5 min-h-11 px-3 sm:px-4 rounded-lg bg-five text-white text-sm font-bold shadow-md transition-transform active:scale-95"
+      >
+        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+        <span>লগইন করুন</span>
+      </a>
+
+      <a
+        [href]="loginUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden lg:inline-flex items-center justify-center gap-2 min-h-11 bg-five text-white px-6 rounded-lg font-bold text-[15px] shadow-lg transition-all hover:shadow-xl hover:-translate-y-0.5 active:scale-95"
+      >
+        <i class="fa-solid fa-right-to-bracket text-sm" aria-hidden="true"></i>
         লগইন করুন
       </a>
 
-      <button (click)="toggleMobileMenu()" class="xl:hidden p-2 text-gray-800 focus:outline-none">
-        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"
-            [attr.d]="isMobileMenuOpen() ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16m-7 6h7'"></path>
+      <button
+        type="button"
+        (click)="toggleMobileMenu()"
+        [attr.aria-expanded]="isMobileMenuOpen()"
+        aria-controls="mobile-menu"
+        aria-label="মেনু"
+        class="lg:hidden -mr-2 w-11 h-11 flex items-center justify-center rounded-lg text-gray-800 hover:bg-gray-100 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3368fa]"
+      >
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.5"
+            [attr.d]="isMobileMenuOpen() ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16m-7 6h7'"
+          ></path>
         </svg>
       </button>
     </div>
   </div>
 
   @if (isMobileMenuOpen()) {
-  <div class="xl:hidden bg-white border-t border-gray-100 shadow-2xl overflow-y-auto max-h-[calc(100vh-80px)]">
-    <div class="flex flex-col p-4">
-      @for (item of navItems(); track item.label) {
-      @if (item.children) {
-      <div class="flex flex-col">
-        <button (click)="toggleDemo($event)"
-          class="flex justify-between items-center px-5 py-4 font-bold text-gray-800 border-b border-gray-50">
-          <span>{{ item.label }}</span>
-          <svg class="w-4 h-4 transition-transform" [class.rotate-180]="isDemoOpen()" fill="none" stroke="currentColor"
-            viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
-          </svg>
-        </button>
-        @if (isDemoOpen()) {
-        <div class="bg-gray-50 flex flex-col">
-          @for (child of item.children; track child.label) {
-          @if (child.link) {
-          <a [routerLink]="child.link" (click)="onChildClick(item.label)"
-            class="px-10 py-3 text-gray-600 font-semibold border-b border-gray-100 last:border-0">
-            {{ child.label }}
-          </a>
+    <div
+      id="mobile-menu"
+      class="lg:hidden bg-white border-t border-gray-100 shadow-2xl overflow-y-auto overscroll-contain max-h-[calc(100dvh-5rem)]"
+    >
+      <div class="flex flex-col px-4 py-3">
+        @for (item of navItems(); track item.label) {
+          @if (item.children) {
+            <div class="flex flex-col">
+              <button
+                type="button"
+                (click)="toggleDemo($event)"
+                [attr.aria-expanded]="isDemoOpen()"
+                class="flex justify-between items-center px-3 min-h-12 font-bold text-gray-800 border-b border-gray-100"
+              >
+                <span>{{ item.label }}</span>
+                <svg
+                  class="w-4 h-4 transition-transform"
+                  [class.rotate-180]="isDemoOpen()"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+              @if (isDemoOpen()) {
+                <div class="bg-gray-50 flex flex-col">
+                  @for (child of item.children; track child.label) {
+                    <a
+                      [routerLink]="child.link"
+                      (click)="onChildClick()"
+                      class="px-6 py-3 min-h-12 flex items-center text-gray-600 font-semibold border-b border-gray-100 last:border-0"
+                    >
+                      {{ child.label }}
+                    </a>
+                  }
+                </div>
+              }
+            </div>
           } @else {
-          <div class="px-10 py-3 text-gray-400 font-semibold border-b border-gray-100 last:border-0">{{ child.label }}
-          </div>
+            <a
+              [routerLink]="item.link"
+              (click)="setActive()"
+              [attr.aria-current]="item.active ? 'page' : null"
+              [class]="item.active ? 'bg-five text-white rounded-md' : 'text-gray-800 border-b border-gray-100'"
+              class="px-3 min-h-12 flex items-center font-bold transition-colors"
+            >
+              {{ item.label }}
+            </a>
           }
-          }
-        </div>
         }
+
+        <a
+          [href]="loginUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="closeMobileMenu()"
+          class="mt-5 w-full inline-flex items-center justify-center gap-2 min-h-12 bg-five text-white font-bold rounded-lg shadow-lg active:scale-[0.99] transition-transform"
+        >
+          <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+          লগইন করুন
+        </a>
       </div>
-      } @else {
-      @if (item.link) {
-      <a [routerLink]="item.link" (click)="setActive(item)"
-        [class]="item.active ? 'bg-five text-white rounded-md' : 'text-gray-800 border-b border-gray-50'"
-        class="px-5 py-4 font-bold transition-colors">
-        {{ item.label }}
-      </a>
-      } @else {
-      <div class="px-5 py-4 text-gray-400 font-bold transition-colors">{{ item.label }}</div>
-      }
-      }
-      }
-      <a routerLink="/mentorerp" class="w-full bg-five text-white  text-center md:text-startpy-4 font-bold mt-6 rounded-md shadow-lg">লগইন
-        করুন</a>
     </div>
-  </div>
   }
 </nav>

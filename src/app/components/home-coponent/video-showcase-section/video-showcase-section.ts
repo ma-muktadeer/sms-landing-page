@@ -1,12 +1,11 @@
 import { Component, inject, PLATFORM_ID, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { isPlatformBrowser, NgOptimizedImage } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
 
 @Component({
   selector: 'app-video-showcase-section',
   templateUrl: './video-showcase-section.html',
   styleUrl: './video-showcase-section.css',
-  imports: [NgOptimizedImage],
 })
 export class VideoShowcaseSection {
   private sanitizer = inject(DomSanitizer);
@@ -20,7 +19,6 @@ export class VideoShowcaseSection {
   isVideoVisible = signal<boolean>(false);
 
   openVideo() {
-
     this.videoUrl = this.sanitizer.bypassSecurityTrustResourceUrl(this.rawUrl);
     this.isVideoVisible.set(true);
 
@@ -34,7 +32,7 @@ export class VideoShowcaseSection {
     this.videoUrl = null;
 
     if (isPlatformBrowser(this.platformId)) {
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     }
   }
 }

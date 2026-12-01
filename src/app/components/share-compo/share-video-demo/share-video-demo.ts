@@ -9,7 +9,7 @@ import { NgOptimizedImage } from "@angular/common";
 })
 export class ShareVideoDemo {
   @Input() sectionTitle = 'শিক্ষা প্রতিষ্ঠানের কমপ্লিট সলিউশন';
-  @Input() thumbnailUrl = 'thumbnail.jpg.jpeg';
+  @Input() thumbnailUrl = 'thumbnail.webp';
   @Input() videoLabel = 'মেন্টরইআরপি সফটওয়্যার';
   @Input() minHeight = 'auto';
 

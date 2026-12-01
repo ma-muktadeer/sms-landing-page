@@ -38,5 +38,5 @@ export class SupprotsAIHelpDesk {
   ]);
 
   // ডান পাশের সেকশনের জন্য ইমেজ ইনপুট
-  rightImage = input<string>('suppor.png');
+  rightImage = input<string>('suppor.webp');
 }

@@ -8,6 +8,6 @@ import { NgOptimizedImage } from "@angular/common";
   imports: [NgOptimizedImage],
 })
 export class Featuress {
-  bgImage = input<string>('future.png');
+  bgImage = input<string>('future.webp');
   @Input() minHeight: string = '70vh';
 }

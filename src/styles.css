@@ -1,40 +1,58 @@
-/* You can add global styles to this file, and also import other style files */
-
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap');
-
-@import "tailwindcss";
+@import 'tailwindcss';
 @import 'swiper/css';
 
-@layer components {
-  * {
-    font-family: "Hind Siliguri", sans-serif;
-    -webkit-font-smoothing: antialiased;
+/* Tailwind v4 theme tokens — এখানে সেট করলে `font-sans` utility সব জায়গায়
+   একই ফন্ট (Hind Siliguri) ব্যবহার করবে, ফলে টাইপোগ্রাফি পুরো সাইটে একরকম থাকে।
+   Google Fonts-এর CSS এখন index.html-এ preconnect সহ লোড হয় — CSS-এর ভেতরের
+   @import ব্যান্ডউইথ ব্লক করত। */
+@theme {
+  --font-sans:
+    'Hind Siliguri', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
-  ul li {
-    list-style: none;
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* SSR/prerender-এ Swiper এখনো upgrade হয়নি — তখন সব স্লাইড একটার নিচে একটা
+     স্ট্যাক হয়ে লেআউট লাফ (CLS) তৈরি করে। Custom element define হওয়ার আগে
+     শুধু প্রথম স্লাইড দেখানো হয়, পরে Swiper নিজেই পুরো নিয়ন্ত্রণ নেয়। */
+  swiper-container:not(:defined) {
+    display: block;
+    overflow: hidden;
+  }
+
+  swiper-container:not(:defined) > swiper-slide {
+    display: block;
+  }
+
+  swiper-container:not(:defined) > swiper-slide:not(:first-child) {
+    display: none;
   }
 }
 
 @keyframes float {
-
   0%,
   100% {
     transform: translateY(0);
   }
-
   50% {
     transform: translateY(-12px);
   }
 }
 
 @keyframes float-slow {
-
   0%,
   100% {
     transform: translateY(0);
   }
-
   50% {
     transform: translateY(-18px);
   }
@@ -44,19 +62,16 @@
   from {
     transform: rotate(0deg);
   }
-
   to {
     transform: rotate(360deg);
   }
 }
 
 @keyframes bounce-slow {
-
   0%,
   100% {
     transform: translateY(0);
   }
-
   50% {
     transform: translateY(-10px);
   }
@@ -67,7 +82,6 @@
     opacity: 0;
     transform: translateY(10px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -75,12 +89,10 @@
 }
 
 @keyframes scaleDown {
-
   0%,
   100% {
     transform: scale(1);
   }
-
   50% {
     transform: scale(0.95);
   }
@@ -120,5 +132,23 @@
     --swiper-pagination-color: #2800a0;
     --swiper-pagination-bullet-inactive-color: #d1d5db;
     --swiper-pagination-bullet-size: 10px;
+  }
+}
+
+/* যারা অ্যানিমেশন বন্ধ রাখতে চান (accessibility + কম CPU/ব্যাটারি খরচ) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-float,
+  .animate-float-slow,
+  .animate-spin-slow,
+  .animate-bounce-slow,
+  .animate-scale-down,
+  .animate-slide-in,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
   }
 }

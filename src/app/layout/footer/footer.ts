@@ -4,7 +4,7 @@ import { NgOptimizedImage } from "@angular/common";
 
 @Component({
   selector: 'app-footer',
-  imports: [RouterLink, NgOptimizedImage],
+  imports: [RouterLink],
   templateUrl: './footer.html',
   styleUrl: './footer.css',
 })
@@ -12,7 +12,7 @@ export class Footer {
   private readonly banglaYear = new Date().toLocaleDateString('bn-BD').split('/')[2];
   data = {
     about: {
-      logo: 'mentor erp logo png.png',
+      logo: 'mentor erp logo png.webp',
       description: '৫+ বছরের অভিজ্ঞতা ও ১,০০০+ স্কুল, কলেজ ও মাদ্রাসার আস্থার প্রতীক মেন্টরইআরপি। বাংলাদেশের সবচেয়ে নির্ভরযোগ্য School & College Management Software—এখন আপনার শিক্ষা প্রতিষ্ঠান হবে সম্পূর্ণ Paperless, Cashless, নিরাপদ ও সিস্টেম-ড্রিভেন।',
       socials: [
         { platform: 'facebook', icon: 'fab fa-facebook-f', link: 'https://www.facebook.com/profile.php?id=61585379236867', bgColor: 'bg-[#3b5998]' },

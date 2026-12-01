@@ -3,8 +3,14 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
     {
         path: '', loadComponent: () => import('./pages/home/home').then(m => m.Home), pathMatch: 'full',
-        title: 'Home - MentorERP',
-        data: { meta: [{ name: 'description', content: 'MentorERP is the best ERP solution for educational institutions.' }, { property: 'og:title', content: 'Home - MentorERP' }, { property: 'og:description', content: 'MentorERP is the best ERP solution for educational institutions.' }] }
+        title: 'MentorERP — স্কুল, কলেজ ও মাদ্রাসা ম্যানেজমেন্ট সফটওয়্যার',
+        data: { meta: [
+            { name: 'description', content: 'স্কুল, কলেজ ও মাদ্রাসার জন্য সম্পূর্ণ ডিজিটাল ম্যানেজমেন্ট সফটওয়্যার — ভর্তি, ফি কালেকশন, রেজাল্ট, এসএমএস ও একাউন্টিং এক প্ল্যাটফর্মে।' },
+            { property: 'og:title', content: 'MentorERP — স্কুল, কলেজ ও মাদ্রাসা ম্যানেজমেন্ট সফটওয়্যার' },
+            { property: 'og:description', content: 'স্কুল, কলেজ ও মাদ্রাসার জন্য সম্পূর্ণ ডিজিটাল ম্যানেজমেন্ট সফটওয়্যার — ভর্তি, ফি কালেকশন, রেজাল্ট, এসএমএস ও একাউন্টিং এক প্ল্যাটফর্মে।' },
+            { name: 'twitter:title', content: 'MentorERP — স্কুল, কলেজ ও মাদ্রাসা ম্যানেজমেন্ট সফটওয়্যার' },
+            { name: 'twitter:description', content: 'স্কুল, কলেজ ও মাদ্রাসা ম্যানেজমেন্ট সফটওয়্যার — ভর্তি, ফি কালেকশন, রেজাল্ট, এসএমএস ও একাউন্টিং এক প্ল্যাটফর্মে।' }
+        ] }
     },
     {
         path: 'future', loadComponent: () => import('./pages/future/future').then(m => m.Future), pathMatch: 'full',

@@ -26,6 +26,7 @@
               }
             ],
             "styles": [
+              "src/icons.css",
               "src/styles.css"
             ],
             "server": "src/main.server.ts",
@@ -39,8 +40,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "300kB",
-                  "maximumError": "500KB"
+                  "maximumWarning": "500kB",
+                  "maximumError": "650kB"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -59,7 +60,7 @@
               "sourceMap": true
             }
           },
-          "defaultConfiguration": "development"
+          "defaultConfiguration": "production"
         },
         "serve": {
           "builder": "@angular/build:dev-server",

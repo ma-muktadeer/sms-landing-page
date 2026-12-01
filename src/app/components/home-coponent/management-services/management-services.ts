@@ -3,7 +3,7 @@ import { NgOptimizedImage } from "@angular/common";
 
 @Component({
   selector: 'app-management-services',
-  imports: [NgOptimizedImage],
+  imports: [],
   templateUrl: './management-services.html',
   styleUrl: './management-services.css',
 })

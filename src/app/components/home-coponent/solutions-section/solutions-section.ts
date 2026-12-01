@@ -15,7 +15,7 @@ interface Solution {
   imports: [],
   templateUrl: './solutions-section.html',
   styleUrl: './solutions-section.css',
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class SolutionsSection {
 
@@ -71,31 +71,6 @@ export class SolutionsSection {
   ];
   isBrowser = computed(() => isPlatformBrowser(this.platformId));
 
-  // ngAfterViewInit() {
-  //   if (this.isBrowser() && this.swiperRef?.nativeElement) {
-  //     const swiperEl = this.swiperRef.nativeElement;
-  //     const swiperParams = {
-  //       slidesPerView: 1,
-  //       spaceBetween: 25,
-  //       pagination: { clickable: true },
-  //       breakpoints: {
-  //         640: { slidesPerView: 2 },
-  //         1024: { slidesPerView: 3 },
-  //         1280: { slidesPerView: 3 }
-  //       },
-  //       autoplay: {
-  //         delay: 5000,
-  //         disableOnInteraction: false
-  //       }
-  //     };
-
-  //     Object.assign(swiperEl, swiperParams);
-
-  //     if (typeof swiperEl.initialize === 'function') {
-  //       swiperEl.initialize();
-  //     }
-  //   }
-  // }
 
   slideNext() {
     if (this.swiperRef?.nativeElement?.swiper) {

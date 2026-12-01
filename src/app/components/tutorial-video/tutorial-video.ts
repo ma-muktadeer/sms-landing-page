@@ -13,54 +13,54 @@ export class TutorialVideo {
   videos = signal([
     {
       title: 'Eduman- Teacher Information',
-      thumbnail: 'thumbnail.jpg.jpeg',
+      thumbnail: 'thumbnail.webp',
       videoUrl: 'https://youtu.be/rCCVGi_h3nA'
     },
     {
       title: 'Eduman- Teacher Information',
-      thumbnail: 'thumbnail.jpg.jpeg',
-      videoUrl: 'https://youtu.be/rCCVGi_h3nA'
-    },
-
-    {
-      title: 'Eduman- Teacher Information',
-      thumbnail: 'thumbnail.jpg.jpeg',
+      thumbnail: 'thumbnail.webp',
       videoUrl: 'https://youtu.be/rCCVGi_h3nA'
     },
 
     {
       title: 'Eduman- Teacher Information',
-      thumbnail: 'thumbnail.jpg.jpeg',
+      thumbnail: 'thumbnail.webp',
       videoUrl: 'https://youtu.be/rCCVGi_h3nA'
     },
 
     {
       title: 'Eduman- Teacher Information',
-      thumbnail: 'thumbnail.jpg.jpeg',
+      thumbnail: 'thumbnail.webp',
       videoUrl: 'https://youtu.be/rCCVGi_h3nA'
     },
 
     {
       title: 'Eduman- Teacher Information',
-      thumbnail: 'thumbnail.jpg.jpeg',
+      thumbnail: 'thumbnail.webp',
       videoUrl: 'https://youtu.be/rCCVGi_h3nA'
     },
 
     {
       title: 'Eduman- Teacher Information',
-      thumbnail: 'thumbnail.jpg.jpeg',
+      thumbnail: 'thumbnail.webp',
       videoUrl: 'https://youtu.be/rCCVGi_h3nA'
     },
 
     {
       title: 'Eduman- Teacher Information',
-      thumbnail: 'thumbnail.jpg.jpeg',
+      thumbnail: 'thumbnail.webp',
       videoUrl: 'https://youtu.be/rCCVGi_h3nA'
     },
 
     {
       title: 'Eduman- Teacher Information',
-      thumbnail: 'thumbnail.jpg.jpeg',
+      thumbnail: 'thumbnail.webp',
+      videoUrl: 'https://youtu.be/rCCVGi_h3nA'
+    },
+
+    {
+      title: 'Eduman- Teacher Information',
+      thumbnail: 'thumbnail.webp',
       videoUrl: 'https://youtu.be/rCCVGi_h3nA'
     },
 

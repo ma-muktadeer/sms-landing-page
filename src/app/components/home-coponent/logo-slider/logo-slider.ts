@@ -9,7 +9,7 @@ register();
   imports: [],
   templateUrl: './logo-slider.html',
   styleUrl: './logo-slider.css',
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class LogoSlider {
   private readonly platformId = Inject(PLATFORM_ID);
@@ -19,17 +19,18 @@ export class LogoSlider {
   // constructor(@Inject(PLATFORM_ID) private platformId: Object) { }
 
   slides = [
-    { image: 'c1.jpg', title: 'লোগো ১' },
-    { image: 'c2.jpg', title: 'লোগো ২' },
-    { image: 'c3.jpg', title: 'লোগো ৩' },
-    { image: 'c4.png', title: 'লোগো ৪' },
-    { image: 'c5.png', title: 'লোগো ৫' },
-    { image: 'c6.png', title: 'লোগো ৬' },
-    { image: 'c7.png', title: 'লোগো ৭' },
-    { image: 'c8.png', title: 'লোগো ৮' },
-    { image: 'c9.png', title: 'লোগো ৯' },
-    { image: 'c10.png', title: 'লোগো ১০' }
+    { image: 'c1.webp', title: 'লোগো ১' },
+    { image: 'c2.webp', title: 'লোগো ২' },
+    { image: 'c3.webp', title: 'লোগো ৩' },
+    { image: 'c4.webp', title: 'লোগো ৪' },
+    { image: 'c5.webp', title: 'লোগো ৫' },
+    { image: 'c6.webp', title: 'লোগো ৬' },
+    { image: 'c7.webp', title: 'লোগো ৭' },
+    { image: 'c8.webp', title: 'লোগো ৮' },
+    { image: 'c9.webp', title: 'লোগো ৯' },
+    { image: 'c10.webp', title: 'লোগো ১০' }
   ];
+
 
   goPrev() {
      if (this.swiperRef?.nativeElement?.swiper) {

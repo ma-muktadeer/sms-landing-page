@@ -17,11 +17,12 @@ selector: 'app-why-eduman-is-the-trusted-choice',
   imports: [NgClass], // <--- এখানে NgClass অ্যাড করুন
   templateUrl: './why-eduman-is-the-trusted-choice.html',
   styleUrl: './why-eduman-is-the-trusted-choice.css',
-  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+  schemas: [CUSTOM_ELEMENTS_SCHEMA],
 })
 export class WhyEdumanIsTheTrustedChoice {
 
   @ViewChild('swiperRef') swiperRef!: ElementRef;
+
 
   slideNext(swiperEl: any) {
     swiperEl.swiper.slideNext();
